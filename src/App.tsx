@@ -1,4 +1,4 @@
-import NavBar from "./components/NavBar"
+import Sidebar from "./components/Sidebar"
 import Contact from "./sections/Contact"
 import ExperienceSection from "./sections/ExperienceSection"
 import FeatureCards from "./sections/FeatureCards"
@@ -11,18 +11,20 @@ import Testimonials from "./sections/Testimonials"
 
 const App = () => {
   return (
-    <>
-    <NavBar/>
-    <Hero/>
-    <ShowCase/>
-    <LogoSection/>
-    <FeatureCards/>
-    <ExperienceSection/>
-    <TechStack/>
-    <Testimonials/>
-    <Contact/>
-    <Footer/>
-    </>
+    <div className="flex min-h-screen bg-[var(--color-void)]">
+      <Sidebar />
+      <main className="flex-1 ml-[240px] flex flex-col min-w-0 overflow-hidden">
+        <Hero/>
+        <ShowCase/>
+        <LogoSection/>
+        <FeatureCards/>
+        <ExperienceSection/>
+        <TechStack/>
+        <Testimonials/>
+        <Contact/>
+        <Footer/>
+      </main>
+    </div>
   )
 }
 

@@ -1,183 +1,47 @@
-import { useRef, useState } from "react";
-
-import TitleHeader from "../components/TitleHeader";
-import ContactExperience from "../components/Models/contact/ContactExperience";
-import { useMediaQuery } from "react-responsive";
+import Button from "../components/Button";
 
 const Contact = () => {
-  const formRef = useRef(null);
-  const [loading, setLoading] = useState(false);
-  const isMobile = useMediaQuery({ maxWidth: 768 })
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
-  const handleChange = (e: any) => {
-    const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
-  };
-
-  const handleSubmit = async (e: any) => {
-    e.preventDefault();
-    setLoading(true); // Show loading state
-    const htmlContent = ` <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8" />
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        background-color: #f9f9f9;
-        margin: 0;
-        padding: 20px;
-      }
-      .container {
-        max-width: 600px;
-        margin: auto;
-        background: #ffffff;
-        border-radius: 8px;
-        padding: 20px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      }
-      h2 {
-        color: #333333;
-        margin-bottom: 10px;
-      }
-      p {
-        color: #555555;
-        line-height: 1.5;
-      }
-      .footer {
-        margin-top: 20px;
-        font-size: 12px;
-        color: #999999;
-        text-align: center;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <h2>📩 New Portfolio Message</h2>
-      <p><strong>Name:</strong> ${form.name}</p>
-      <p><strong>Email:</strong> ${form.email}</p>
-      <p><strong>Message:</strong></p>
-      <p>${form.message}</p>
-
-      <div class="footer">
-        This email was sent from your portfolio contact form.
-      </div>
-    </div>
-  </body>
-</html>`
-
-
-    try {
-
-      const response = await fetch("https://api.brevo.com/v3/smtp/email", {
-        method: "POST",
-        headers: {
-          "accept": "application/json",
-          "content-type": "application/json",
-          "api-key": import.meta.env.VITE_APP_BREVO_API_KEY, // ✅ keep secret in env
-        },
-        body: JSON.stringify({
-          sender: { email: "adomakoy42@gmail.com" },
-          to: [{ email: "adomakoy42@gmail.com" }],
-          subject: "Message from portfolio",
-          htmlContent,
-        }),
-      });
-
-      if (!response.ok) {
-        console.error("Failed:", response.status, await response.text());
-        return null;
-      }
-
-      // Reset form and stop loading
-      setForm({ name: "", email: "", message: "" });
-    } catch (error) {
-      console.error("EmailJS Error:", error); // Optional: show toast
-    } finally {
-      setLoading(false); // Always stop loading, even on error
-    }
-  };
-
   return (
-    <section id="contact" className="flex-center section-padding">
-      <div className="w-full h-full md:px-10 px-5">
-        <TitleHeader
-          title="Get in Touch – Let’s Connect or Talk business"
-          sub="💬 +233533326013 / +233552837672 | 📍 Westlands Boulevard, Accra"
-        />
-        <div className="grid gap-5 md:grid-cols-12 grid-cols-1 mt-16">
-          <div className="md:col-span-4 ">
-            <div className="flex-center  card-border rounded-xl p-10">
-              <form
-                ref={formRef}
-                onSubmit={handleSubmit}
-                className="w-full flex flex-col gap-7"
-              >
-                <div>
-                  <label htmlFor="name">Your name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={form.name}
-                    onChange={handleChange}
-                    placeholder="What’s your good name?"
-                    required
-                  />
-                </div>
+    <section id="contact" className="w-full max-w-[1440px] mx-auto px-[var(--space-9)] py-[var(--space-10)] lg:px-[var(--space-9)] md:px-[var(--space-7)] px-[var(--space-6)] relative z-10">
+      <div className="pb-[var(--space-6)] border-b border-[var(--border-gold-faint)] mb-[var(--space-8)]">
+        <div className="overline-text mb-[var(--space-3)]">Correspondence</div>
+        <h2 className="text-4xl md:text-5xl font-display">Get In Touch</h2>
+      </div>
 
-                <div>
-                  <label htmlFor="email">Your Email</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="What’s your email address?"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message">Your Message</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    placeholder="How can I help you?"
-                    rows={5}
-                    required
-                  />
-                </div>
-
-                <button type="submit">
-                  <div className="cta-button justify-between px-10 group">
-                    <div className="bg-circle" />
-                    <p className="text">
-                      {loading ? "Sending..." : "Send Message"}
-                    </p>
-                    <div className="arrow-wrapper">
-                      <img src="/images/arrow-down.svg" alt="arrow" />
-                    </div>
-                  </div>
-                </button>
-              </form>
-            </div>
+      <div className="flex flex-col md:flex-row gap-[var(--space-9)] pt-[var(--space-4)]">
+        <div className="md:w-1/2 flex flex-col gap-[var(--space-6)]">
+          <p className="font-body text-lg text-[var(--color-text-secondary)] leading-relaxed">
+            I am currently open to new opportunities, collaborations, and architectural web projects.
+            Whether you have a question or just want to say hi, I'll try my best to get back to you!
+          </p>
+          <div className="p-8 bento-cell standard border-[var(--border-gold)]">
+            <h3 className="font-display text-3xl mb-[var(--space-4)] text-[var(--color-text-primary)]">Ready to start?</h3>
+            <p className="font-body text-[var(--color-text-muted)] mb-[var(--space-6)]">
+              Drop me a line or send an email directly.
+            </p>
+            <a href="mailto:adomakoy42@gmail.com" className="font-ui text-[12px] tracking-[0.18em] uppercase text-[var(--color-gold)] border-b border-[var(--color-gold-warm)] pb-1 hover:text-[var(--color-gold-warm)] transition-colors">
+              adomakoy42@gmail.com
+            </a>
           </div>
-          {!isMobile && (<div className="md:col-span-8 md:h-[60vh] md:my-auto ">
-            <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
-              <ContactExperience />
-            </div>
-          </div>)}
         </div>
+
+        <form className="md:w-1/2 flex flex-col gap-[var(--space-5)]">
+          <div>
+            <label className="form-label" htmlFor="name">Full Name</label>
+            <input type="text" id="name" placeholder="John Doe" className="form-input" />
+          </div>
+          <div>
+            <label className="form-label" htmlFor="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@domain.com" className="form-input" />
+          </div>
+          <div>
+            <label className="form-label" htmlFor="message">Your Message</label>
+            <textarea id="message" rows={5} placeholder="How can we help you?" className="form-input resize-y min-h-[120px]"></textarea>
+          </div>
+          <div className="mt-[var(--space-2)]">
+            <Button text="Send Message" variant="primary" />
+          </div>
+        </form>
       </div>
     </section>
   );

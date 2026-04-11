@@ -1,28 +1,21 @@
+const Button = ({
+  text,
+  className,
+  variant = 'primary',
+  onClick
+}: {
+  text: string;
+  className?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  onClick?: () => void;
+}) => {
+  const baseClasses = `btn-${variant} ${className ?? ''}`;
 
-const Button = ({text,className,id}:{text:string,className:string,id:string}) => {
   return (
-   <a 
-   onClick={(e)=>{
-    e.preventDefault()
-    const target = document.getElementById('counter')
-    if(target && id){
-        const offset = window.innerHeight * 0.15
-        const top = target.getBoundingClientRect().top +window.scrollY - offset
-        window.scrollTo({top,behavior:'smooth'})
-    }    
-}}
-   className={`${className ?? ''} cta-wrapper`} >
-    <div className="cta-button group">
-        <div className="bg-circle"/>
-      <p className="text">{text}</p>
-      <div className="arrow-wrapper">
-   <img src="/images/arrow-down.svg" alt="arrow"/>
-      </div>
-      
+    <button onClick={onClick} className={baseClasses}>
+      {text}
+    </button>
+  );
+};
 
-    </div>
-   </a>
-  )
-}
-
-export default Button
+export default Button;

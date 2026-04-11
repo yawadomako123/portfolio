@@ -32,8 +32,8 @@ const HeroExperience = memo(() => {
         />
         <group
           rotation={[0, -Math.PI / 4, 0]}
-          position={isMobile ? [0, -3.5, 0] : [0, 0, 0]}
-          scale={isMobile ? 0.7 : 1}>
+          position={isMobile ? [0, -3.5, 0] : [0, -1.5, 0]}
+          scale={isMobile ? 0.7 : 1.4}>
           <Room />
         </group>
       </Suspense>

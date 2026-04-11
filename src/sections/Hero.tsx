@@ -1,70 +1,86 @@
 import { useGSAP } from "@gsap/react";
 import Button from "../components/Button";
 import HeroExperience from "../components/HeroModels/HeroExperience";
-import { words } from "../constants";
 import gsap from "gsap";
-import AnimatedCounter from "../components/AnimatedCounter";
 import { useMediaQuery } from "react-responsive";
 
 export default function Hero() {
-  const isMobile = useMediaQuery({ maxWidth: 768 })
+  const isMobile = useMediaQuery({ maxWidth: 768 });
+
   useGSAP(() => {
-    gsap.fromTo('.hero-text h1', {
-      y: 50,
-      opacity: 0
-    }, {
-      y: 0,
-      opacity: 1,
-      stagger: 0.2,
-      duration: 1,
-      ease: 'power2.inOut'
-    })
-  })
+    gsap.fromTo(
+      ".hero-text-anim",
+      {
+        y: 30,
+        opacity: 0,
+        filter: "blur(8px)",
+      },
+      {
+        y: 0,
+        opacity: 1,
+        filter: "blur(0px)",
+        stagger: 0.15,
+        duration: 1.2,
+        ease: "power3.out",
+        delay: 0.2, // Let the sidebar load slightly ahead
+      }
+    );
+  }, []);
+
   return (
-    <section id="hero" className="relative overflow-hidden">
-
-      <div className="absolute top-0 left-0 z-10">
-        <img src="/images/bg.png" alt="background" />
-      </div>
-
-      <div className="hero-layout">
-        <header className="flex flex-col justify-center md:w-full w-screen md:px-20 px-5">
-          <div className="flex flex-col gap-7">
-            <div className="hero-text">
-              <h1>Shaping
-                <span className="slide">
-                  <span className="wrapper">
-                    {words.map((word, index) => (
-                      <span key={index} className="flex items-center md:gap-3 gap-1 pb-2">
-                        <img
-                          src={word.imgPath}
-                          alt={word.text}
-                          className="xl:size-12 md:size-10 size-7 md:p-2 p-1
-                            rounded-full bg-white-50"
-                        />
-                        <span>{word.text}</span>
-                      </span>
-                    ))}
-                  </span>
-                </span>
-              </h1>
-              <h1>into Real Projects</h1>
-              <h1>that Deliver Results</h1>
-            </div>
-            <p className="text-white-50 md:text-xl relative z-10 pointer-events-none ">
-              Hi, I'm Adomako, a developer based in Ghana with a passion for code.
-            </p>
-            <Button id="button" text="See my work" className="md:w-80 md:h-16 w-60 h-12" />
+    <section id="hero" className="w-full relative min-h-screen flex items-center justify-center p-6 md:p-16 pt-24 md:pt-16">
+      <div
+        className="w-full max-w-[1440px] bento-cell hero-cell min-h-[70vh] flex flex-col md:flex-row relative z-10"
+        style={{
+          clipPath:
+            "polygon(0 0, 100% 0, 100% calc(100% - 48px), calc(100% - 48px) 100%, 0 100%)",
+        }}
+      >
+        {/* Text Area */}
+        <div className="flex-1 p-8 md:p-16 flex flex-col justify-center relative z-20">
+          <div className="hero-text-anim overline-text mb-4">Architecture of Code</div>
+          <h1 className="hero-text-anim text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-6">
+            Shaping Ideas <br />
+            <span className="text-[var(--color-text-secondary)] italic">
+              into Real Projects
+            </span>
+          </h1>
+          <p
+            className="hero-text-anim text-[var(--color-text-secondary)] text-lg md:text-xl max-w-md mb-12"
+            style={{ lineHeight: 1.8 }}
+          >
+            Hi, I'm Adomako, a developer based in Ghana with a passion for precise, scalable web architecture.
+          </p>
+          <div className="hero-text-anim flex gap-4">
+            <Button
+              text="Explore Work"
+              variant="primary"
+              onClick={() => {
+                const target = document.getElementById("work");
+                if (target) {
+                  const top = target.getBoundingClientRect().top + window.scrollY - 100;
+                  window.scrollTo({ top, behavior: "smooth" });
+                }
+              }}
+            />
           </div>
-        </header>
+        </div>
+
+        {/* Visual Area */}
         {!isMobile && (
-          <figure>
-            <div className="hero-3d-layout ">
-              <HeroExperience />
+          <div className="flex-1 relative z-10 w-full h-full min-h-[400px] overflow-hidden p-[var(--space-6)] flex items-center justify-center bg-[var(--color-abyss)]">
+            {/* Tonal Sepia Wash requirement for the neoclassical aesthetic */}
+            <div className="absolute inset-x-[var(--space-6)] inset-y-[var(--space-6)] z-20 pointer-events-none" style={{ background: "rgba(35, 25, 20, 0.1)" }}></div>
+            <div className="w-full h-full relative overflow-hidden rounded-sm border border-[var(--border-hairline)] bg-[var(--color-slate-mid)]">
+              <img 
+                src="/images/yaw adomako.png" 
+                alt="Adomako Profile" 
+                className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105" 
+              />
             </div>
-          </figure>)}
+          </div>
+        )}
       </div>
-      <AnimatedCounter />
     </section>
-  )
+  );
 }

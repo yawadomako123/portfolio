@@ -1,107 +1,79 @@
-import { useGSAP } from "@gsap/react"
-import GlowCard from "../components/GlowCard"
-import TitleHeader from "../components/TitleHeader"
-import { expCards } from "../constants"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/all"
+import { useGSAP } from "@gsap/react";
+import { expCards } from "../constants";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/all";
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger);
+
 const ExperienceSection = () => {
-    useGSAP(()=>{
-gsap.utils.toArray('.timeline-card').forEach((card:any)=>{
-    gsap.from(card,{
-        xPercent:-100,
-        opacity:0,
-        transformOrigin: 'left left',
-        duration:1,
-        ease:'power2.inOut',
-        scrollTrigger:{
-            trigger:card,
-            start:'top 80%'
-        }        
-    })
-})
-gsap.to('.timeline',{
-    transformOrigin: 'bottom bottom',
-    ease: 'power1.inOut',
-    scrollTrigger:{
-        trigger:'.timeline',
-        start:'top center',
-        end:'70% center',
-        onUpdate:(self)=>{
-            gsap.to('.timeline',{
-            scaleY:1-self.progress
-            })
-        }
-    }
-})
-gsap.utils.toArray('.expText').forEach((text:any)=>{
-    gsap.from(text,{
-        opacity:0,
-        duration:1,
-        ease:'power2.inOut',
-        scrollTrigger:{
-            trigger:text,
-            start:'top 60%'
-        }        
-    })
-})
-    })
-  return (
-    <section className="w-full md:mt-40 mt-20 section-padding xl:px-0" id="experience">
-      <div className="w-full h-full md:px-20 px-5">
-      <TitleHeader
-      title = "Professional Work Experience"
-      sub="💼 My Career Overview"
-      />
-      <div className="mt-32 relative">
-      <div className="relative z-50 xl:space-y-32 space-y-10">
+  useGSAP(() => {
+    gsap.utils.toArray('.exp-card').forEach((card: any, i) => {
+      gsap.fromTo(card, 
+        { y: 30, opacity: 0 },
         {
-            expCards.map((card:any,index:number)=>(
-                <div key={card.title} className="exp-card-wrapper">
-                  <div className="md:w-2/6">
-                  <GlowCard card={card} index={index}>
-                   <h1 className={`md:text-4xl text-2xl font-bold bg-gradient-to-r ${card.from} ${card.to} ${card.via}  bg-clip-text text-transparent`}>{card.company}</h1>
-                  </GlowCard>
-                </div> 
-                <div className="md:w-4/6">
-                 <div className="flex items-start">
-                    <div className="timeline-wrapper">
-                      <div className="timeline"/>  
-                      <div className="gradient-line w-1 h-full"/>          
-                    </div>
-                    <div className ="expText flex xl:gap-20 md:gap-10 gap-5 relative z-20">
-                      <div className="timeline-logo">
-                        <img src={card.logoPath}/>
-                      </div>
-                      <div>
-                        <h1 className="font-semibold text-3xl">{card.title}</h1>
-                        <p className="my-5 text-white-50">
-                        {card.date}     
-                       </p> 
-                       <p className="text-[#839cb5] italic">
-                          Responsibilities
-                       </p>
-                       <ul className="list-disc ms-5 mt-5 flex flex-col gap-5 text-white-50">
-                        {card.responsibilities.map((res:any)=>(
-                            <li key={res} className="text-lg">
-                            {res}
-                            </li>
-                        ))}
-                       </ul>
-                      </div>
-                    </div>
-                 </div>
-                </div>
-
-                </div>
-            ))
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          delay: 0.1 * i,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%'
+          }
         }
+      );
+    });
+  }, []);
+
+  return (
+    <section className="w-full max-w-[1440px] mx-auto px-[var(--space-9)] py-[var(--space-10)] lg:px-[var(--space-9)] md:px-[var(--space-7)] px-[var(--space-6)]" id="experience">
+      <div className="pb-[var(--space-6)] border-b border-[var(--border-gold-faint)] mb-[var(--space-8)]">
+        <div className="overline-text mb-[var(--space-3)]">Career Timeline</div>
+        <h2 className="text-4xl md:text-5xl font-display">Professional Experience</h2>
       </div>
-      </div>
+
+      <div className="flex flex-col gap-[var(--space-6)]">
+        {expCards.map((card: any, index: number) => (
+          <div key={index} className="exp-card bento-cell standard flex flex-col md:flex-row gap-[var(--space-6)]">
+            
+            {/* Left side: Company & Time */}
+            <div className="md:w-1/3 flex flex-col border-b md:border-b-0 md:border-r border-[var(--border-hairline)] pb-[var(--space-5)] md:pb-0 md:pr-[var(--space-6)] shrink-0">
+              <div className="w-12 h-12 mb-[var(--space-4)] p-1 bg-[var(--color-slate-mid)] border border-[var(--border-subtle)] rounded flex justify-center items-center">
+                 <img src={card.logoPath} alt="logo" className="max-w-full max-h-full object-contain" style={{ filter: 'brightness(0) invert(1) opacity(0.8)' }} />
+              </div>
+              <h3 className="ui-label text-[var(--color-gold)] mb-[var(--space-2)]">
+                {card.company}
+              </h3>
+              <p className="font-body text-sm text-[var(--color-text-secondary)]">
+                {card.date}
+              </p>
+            </div>
+
+            {/* Right side: Role & Details */}
+            <div className="md:w-2/3 flex flex-col pt-[var(--space-2)] md:pt-0">
+              <h4 className="font-display text-3xl text-[var(--color-text-primary)] mb-[var(--space-4)]">
+                {card.title}
+              </h4>
+              <p className="font-body text-sm italic text-[var(--color-text-muted)] mb-[var(--space-3)]">
+                Responsibilities
+              </p>
+              <ul className="flex flex-col gap-[var(--space-3)]">
+                {card.responsibilities.map((res: any, i: number) => (
+                  <li key={i} className="flex gap-[var(--space-3)] items-start">
+                    <span className="text-[var(--color-gold)] font-ui text-[8px] mt-1 shrink-0">◆</span>
+                    <span className="font-body text-[var(--color-text-secondary)] text-[15px] leading-relaxed">
+                      {res}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+          </div>
+        ))}
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default ExperienceSection
+export default ExperienceSection;

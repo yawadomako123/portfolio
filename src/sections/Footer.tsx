@@ -1,29 +1,30 @@
-import { socialImgs } from "../constants"
+import { socialImgs } from "../constants";
 
 const Footer = () => {
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        <div className="flex flex-col justify-center items-center">
-          <a href="/">
-            Visit my blog
-          </a>
+    <footer className="w-full mt-[var(--space-10)] border-t border-[var(--border-hairline)] bg-[var(--color-abyss)] py-[var(--space-8)] px-[var(--space-6)] md:px-[var(--space-9)]">
+      <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-[var(--space-6)]">
+        
+        <div className="font-ui text-[10px] tracking-[0.14em] text-[var(--color-text-muted)] uppercase">
+          © {new Date().getFullYear()} Adomako. All Rights Reserved.
         </div>
-        <div className="socials">
-          {socialImgs.map((img) => (
-            <a className="icon" target="_blank" href={img.url} key={img.imgPath}>
-              <img src={img.imgPath} />
+        
+        <div className="flex items-center gap-[var(--space-5)]">
+          {socialImgs.map((item) => (
+            <a 
+              key={item.name} 
+              href={item.url} 
+              className="w-10 h-10 border border-[var(--border-subtle)] rounded flex justify-center items-center hover:border-[var(--border-gold)] hover:bg-[rgba(201,168,76,0.06)] transition-all duration-300"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img src={item.imgPath} alt={item.name} className="w-4 h-4 object-contain opacity-60" style={{ filter: "invert(1)" }} />
             </a>
           ))}
         </div>
-        <div className="flex flex-col justify-center">
-          <p className="text-center  text-sm md:text-end">
-            © {new Date().getFullYear()} Adomako. All rights reserved.
-          </p>
-        </div>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;

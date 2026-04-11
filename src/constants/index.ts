@@ -289,6 +289,30 @@ const socialImgs = [
   },
 ];
 
+const projects = [
+  {
+    title: "Ellis Couture",
+    overline: "Luxury Fashion & Bespoke Tailoring",
+    desc: "One of the premier e-commerce websites I've created. Offers luxury fashion, bespoke tailoring, with a focus on premium user experience and high-end aesthetics.",
+    imgPath: "/images/elliscouture.png",
+    aspectRatio: "wide",
+  },
+  {
+    title: "Portfolio Website",
+    overline: "Personal Space",
+    desc: "Designed and deployed a personal portfolio website to showcase projects, technical skills, and professional experience.",
+    imgPath: "/images/project2.png",
+    aspectRatio: "tall",
+  },
+  {
+    title: "Mojito Cocktails",
+    overline: "Web Platform",
+    desc: "A sleek promotional platform for exquisite mixed drinks and cocktails.",
+    imgPath: "/images/project3.png",
+    aspectRatio: "tall",
+  }
+];
+
 export {
   words,
   abilities,
@@ -301,5 +325,6 @@ export {
   techStackIcons,
   techStackImgs,
   navLinks,
-  tools
+  tools,
+  projects
 };
